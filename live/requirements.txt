@@ -1,0 +1,7 @@
+# Para torch solo CPU (más ligero), instálalo antes con:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch
+transformers
+opencv-python
+numpy
+pillow

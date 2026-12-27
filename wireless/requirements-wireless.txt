@@ -1,0 +1,10 @@
+# Dependencias del modo inalámbrico (instala torch CPU aparte, ver LEEME.md)
+aiohttp>=3.9
+cryptography>=41
+torch
+transformers
+opencv-python
+numpy
+pillow
+# Solo para pruebas
+pytest

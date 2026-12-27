@@ -1,0 +1,10 @@
+torch>=2.5
+transformers>=5.0
+onnx>=1.17
+onnxruntime>=1.20
+openvino>=2025.0
+nncf>=2.15
+opencv-python-headless
+numpy
+pandas
+matplotlib
