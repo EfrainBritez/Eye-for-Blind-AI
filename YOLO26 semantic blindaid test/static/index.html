@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<title>YOLO26 + blind_aid - prueba en vivo</title>
+<link rel="stylesheet" href="/static/estilo.css">
+</head>
+<body>
+<header class="barra">
+  <h1>Calle en vivo: YOLO26 + blind_aid</h1>
+  <span id="estado-ws" class="estado desconectado" title="Conexión con el servidor">desconectado</span>
+</header>
+
+<div class="seguridad">Prueba de concepto: no usar para cruzar calles ni acercarse al andén</div>
+<div id="aviso-api" class="aviso aviso-rojo" hidden>Cada imagen se envía a Roboflow</div>
+<div id="aviso-error" class="aviso aviso-amarillo" hidden></div>
+<div id="aviso-servidor" class="aviso aviso-amarillo" hidden></div>
+
+<main>
+  <section id="escena" class="escena">
+    <div class="panel" id="panel-camara">
+      <video id="video" playsinline muted autoplay></video>
+      <span class="etiqueta">cámara</span>
+    </div>
+    <div class="panel" id="panel-resultado">
+      <img id="img-resultado" alt="Resultado con las capas dibujadas">
+      <span class="etiqueta">resultado</span>
+    </div>
+    <button id="btn-iniciar" class="grande">Iniciar</button>
+  </section>
+
+  <section class="metricas" aria-label="Métricas">
+    <div class="fila-grande">
+      <div><b id="m-fps">-</b><small>FPS</small></div>
+      <div><b id="m-e2e">-</b><small>E2E ms (última)</small></div>
+      <div><b id="m-p50">-</b><small>p50 ms</small></div>
+      <div><b id="m-p95">-</b><small>p95 ms</small></div>
+    </div>
+    <div class="desglose" id="desglose"></div>
+    <div class="fila-chica">
+      <span>Subida: <b id="m-subida">0</b> KB/s (<span id="m-subida-t">0</span> KB)</span>
+      <span>Bajada: <b id="m-bajada">0</b> KB/s (<span id="m-bajada-t">0</span> KB)</span>
+      <span>Descartados: <b id="m-desc">0</b></span>
+      <span>Perdidos: <b id="m-perd">0</b></span>
+    </div>
+  </section>
+
+  <section class="resultados" aria-label="Resultados">
+    <h2>Detecciones blind_aid <small id="edad-blind"></small></h2>
+    <ul id="lista-detecciones"></ul>
+    <h2>Superficie por clase (semántica)</h2>
+    <div id="barras"></div>
+  </section>
+
+  <section class="controles" aria-label="Controles">
+    <div class="botones">
+      <button id="btn-pausa" disabled>Pausar</button>
+    </div>
+    <label>Cámara
+      <select id="c-camara"><option value="environment">Trasera</option><option value="user">Frontal</option></select></label>
+    <label>FPS objetivo: <b id="v-fps">30</b>
+      <input type="range" id="c-fps" min="1" max="60" step="1" value="30"></label>
+    <label>Resolución de captura
+      <select id="c-captura"><option value="480">480p</option><option value="720" selected>720p</option><option value="1080">1080p</option></select></label>
+    <label>Envío (lado largo, px)
+      <select id="c-envio"><option>480</option><option>640</option><option selected>960</option><option>1280</option></select></label>
+    <label>Calidad JPEG de subida: <b id="v-calidad-subida">70</b>
+      <input type="range" id="c-calidad-subida" min="30" max="95" step="5" value="70"></label>
+    <h2>Servidor (afecta a todos los clientes)</h2>
+    <label class="interruptor"><input type="checkbox" id="c-capa-sem" checked> Capa semántica (YOLO26)</label>
+    <label class="interruptor"><input type="checkbox" id="c-capa-blind" checked> Capa blind_aid</label>
+    <label>Opacidad de la semántica: <b id="v-alfa">0.45</b>
+      <input type="range" id="c-alfa" min="0" max="1" step="0.05" value="0.45"></label>
+    <label>Confianza mínima blind_aid: <b id="v-conf">0.40</b>
+      <input type="range" id="c-conf" min="0.05" max="0.95" step="0.05" value="0.4"></label>
+    <label>imgsz semántico
+      <select id="c-imgsz"><option>512</option><option>640</option><option>768</option><option selected>1024</option></select></label>
+    <label>Calidad JPEG del resultado: <b id="v-calidad">80</b>
+      <input type="range" id="c-calidad" min="30" max="95" step="5" value="80"></label>
+  </section>
+  <p class="dispositivo" id="dispositivo"></p>
+</main>
+<canvas id="lienzo" hidden></canvas>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# OPCIONAL y pesado: solo para el modo «--blindaid roboflow» (modelo de Roboflow ejecutado en tu PC).
+# Instálalo DESPUÉS de torch cu128 y de requirements.txt, y comprueba luego que torch siga siendo +cu128.
+# Con [onnx-cpu] blind_aid corre en CPU salvo que Roboflow entregue una versión TorchScript.
+inference-models[onnx-cpu]==0.45.1
+# Alternativa para GPU (SIN PROBAR): comenta la línea de arriba y usa esta.
+# inference-models[onnx-cu12]==0.45.1

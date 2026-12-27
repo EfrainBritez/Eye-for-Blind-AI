@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+certs/
+*.key
+*.crt
+*.pem
+.env*
+pesos/
+*.pt
+*.onnx
+*.torchscript
+resultados/
+.pytest_cache/
+runs/
