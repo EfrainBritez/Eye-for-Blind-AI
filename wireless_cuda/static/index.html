@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101114">
+<title>Depth Anything - profundidad en vivo</title>
+<link rel="stylesheet" href="/static/estilo.css">
+</head>
+<body>
+<header class="barra">
+  <h1>Profundidad en vivo</h1>
+  <span id="estado-ws" class="estado desconectado" title="Conexión con el servidor">desconectado</span>
+</header>
+
+<div id="aviso-pesos" class="aviso aviso-rojo" hidden>
+  PESOS ALEATORIOS: el mapa de profundidad no tiene sentido. El servidor está en modo de prueba.
+</div>
+<div id="aviso-error" class="aviso aviso-amarillo" hidden></div>
+
+<main>
+  <section id="escena" class="escena">
+    <div class="panel" id="panel-izq">
+      <video id="video" playsinline muted autoplay></video>
+      <img id="img-original" alt="Imagen enviada" hidden>
+      <span class="etiqueta" id="etiqueta-izq">enviada</span>
+    </div>
+    <div class="panel" id="panel-der">
+      <img id="img-profundidad" alt="Mapa de profundidad">
+      <span class="etiqueta">profundidad</span>
+    </div>
+    <button id="btn-iniciar" class="grande">Iniciar</button>
+  </section>
+
+  <section class="metricas" aria-label="Métricas">
+    <div class="fila-grande">
+      <div><b id="m-fps">-</b><small>FPS</small></div>
+      <div><b id="m-e2e">-</b><small>E2E ms (última)</small></div>
+      <div><b id="m-p50">-</b><small>p50 ms</small></div>
+      <div><b id="m-p95">-</b><small>p95 ms</small></div>
+    </div>
+    <div class="desglose" id="desglose"></div>
+    <div class="fila-chica">
+      <span>Subida: <b id="m-subida">0</b> KB/s (<span id="m-subida-t">0</span> KB)</span>
+      <span>Bajada: <b id="m-bajada">0</b> KB/s (<span id="m-bajada-t">0</span> KB)</span>
+      <span>Descartados: <b id="m-desc">0</b></span>
+      <span>Perdidos: <b id="m-perd">0</b></span>
+    </div>
+  </section>
+
+  <section class="controles" aria-label="Controles">
+    <div class="botones">
+      <button id="btn-pausa" disabled>Pausar</button>
+      <label class="interruptor"><input type="checkbox" id="chk-vivo"> Original en vivo</label>
+    </div>
+    <label>FPS objetivo: <b id="v-fps">30</b>
+      <input type="range" id="c-fps" min="1" max="60" step="1" value="30"></label>
+    <label>Cámara
+      <select id="c-camara"><option value="environment">Trasera</option><option value="user">Frontal</option></select></label>
+    <label>Resolución de captura
+      <select id="c-captura"><option value="480">480p</option><option value="720" selected>720p</option><option value="1080">1080p</option></select></label>
+    <label>Envío (lado largo, px)
+      <select id="c-envio"><option>320</option><option>480</option><option selected>640</option><option>960</option></select></label>
+    <label>Calidad JPEG de subida: <b id="v-calidad">70</b>
+      <input type="range" id="c-calidad" min="30" max="95" step="5" value="70"></label>
+    <h2>Servidor (afecta a todos los clientes)</h2>
+    <label>Colormap
+      <select id="c-colormap"><option>inferno</option><option>turbo</option><option>magma</option><option>jet</option></select></label>
+    <label>Suavizado EMA: <b id="v-ema">0.10</b>
+      <input type="range" id="c-ema" min="0.02" max="1" step="0.02" value="0.1"></label>
+    <label>input-size del modelo
+      <select id="c-input"><option>168</option><option>196</option><option>252</option><option>308</option><option>364</option><option>392</option><option selected>518</option></select></label>
+  </section>
+  <p class="dispositivo" id="dispositivo"></p>
+</main>
+<canvas id="lienzo" hidden></canvas>
+<script src="/static/app.js"></script>
+</body>
+</html>
