@@ -1,0 +1,11 @@
+# Instala ANTES torch y torchvision con CUDA 12.8 (ver LEEME.md):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+# torch no se lista aquí a propósito, para que pip no lo sustituya por la versión de CPU.
+aiohttp>=3.9
+cryptography>=41
+transformers
+opencv-python
+numpy
+pillow
+# Solo para pruebas
+pytest

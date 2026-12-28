@@ -1,0 +1,38 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0c0f; color: #f2f2f5; }
+body { display: flex; flex-direction: column; font: clamp(15px, 2.2vmin, 26px)/1.35 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+[hidden] { display: none !important; }
+
+.cabecera { display: flex; align-items: center; gap: 1em; padding: 0.4em 0.8em; }
+h1 { font-size: 1.2em; margin: 0; flex: 1; }
+h2 { font-size: 1.2em; margin: 0; }
+.estado { font-size: 0.75em; padding: 0.2em 0.8em; border-radius: 1em; }
+.estado.conectado { background: #1e5b34; }
+.estado.desconectado { background: #6b2020; }
+.estado.conectando { background: #6b5a20; }
+button { font: inherit; font-size: 0.8em; padding: 0.3em 0.9em; border-radius: 0.5em; border: 1px solid #555; background: #1b1d22; color: #f2f2f5; cursor: pointer; }
+.aviso-rojo { background: #b00020; color: #fff; font-weight: 700; text-align: center; padding: 0.3em 0.8em; }
+
+main { position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 0.5em; padding: 0 0.5em; }
+.panel { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.titulo { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1em; padding: 0.2em 0.3em; min-height: 2em; }
+.marco { position: relative; flex: 1; min-height: 0; background: #000; border-radius: 0.4em; overflow: hidden; }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.leyenda { display: flex; align-items: center; gap: 0.5em; font-size: 0.9em; }
+.degradado { display: inline-block; width: 9em; height: 0.9em; border-radius: 0.3em; border: 1px solid #666; }
+
+.espera { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 1em; background: #0b0c0f; }
+.espera p { margin: 0.3em 0; }
+.espera-titulo { font-size: 2.2em; font-weight: 700; }
+.espera-texto { font-size: 1.3em; color: #c7cbd3; }
+.espera ol { text-align: left; font-size: 1.2em; line-height: 1.6; }
+.espera-url { font-size: 2em; font-weight: 700; color: #8cc2ff; word-break: break-all; user-select: all; }
+
+.barra { display: flex; flex-wrap: wrap; justify-content: space-around; align-items: flex-end; gap: 0.2em 1.5em; padding: 0.4em 0.8em 0.6em; text-align: center; }
+.barra b { display: block; font-size: 1.7em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.barra #m-dispositivo { font-size: 1.1em; line-height: 1.85; }
+.barra small { color: #b4b9c2; font-size: 0.75em; }
+
+/* En pantalla completa, sin mover el ratón se ocultan el botón y el cursor. */
+body.inactivo { cursor: none; }
+body.inactivo #btn-pantalla { visibility: hidden; }
